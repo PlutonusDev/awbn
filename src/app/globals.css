@@ -1,26 +1,63 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-cream: #faf6ee;
+  --color-cream-dark: #f0e6d2;
+  --color-paper: #fffdf8;
+  --color-bark: #2c2117;
+  --color-bark-light: #4a3829;
+  --color-timber: #8a5a35;
+  --color-timber-light: #b9875a;
+  --color-sage: #707c54;
+  --color-sage-dark: #4f5b3a;
+  --color-sage-light: #b9c4a0;
+  --color-gold: #c99a3b;
+  --color-gold-light: #e6c878;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-cream: var(--color-cream);
+  --color-cream-dark: var(--color-cream-dark);
+  --color-paper: var(--color-paper);
+  --color-bark: var(--color-bark);
+  --color-bark-light: var(--color-bark-light);
+  --color-timber: var(--color-timber);
+  --color-timber-light: var(--color-timber-light);
+  --color-sage: var(--color-sage);
+  --color-sage-dark: var(--color-sage-dark);
+  --color-sage-light: var(--color-sage-light);
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+
+  --animate-fade-up: fade-up 0.7s ease-out forwards;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-bark);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-bark);
 }
